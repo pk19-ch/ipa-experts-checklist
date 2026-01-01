@@ -9,7 +9,7 @@
 \newcommand{\varAuthor}{Robin Bühler, Peter Rutschmann}
 \newcommand{\varCompany}{} % Firmenname
 \newcommand{\varTitle}{Expertencheckliste: für die Durchführung einer IPA als Hauptexperte}
-\newcommand{\varVersion}{Version 2025.1}
+\newcommand{\varVersion}{Version 2026.1}
 
 % footer and headings
 \rohead[\varTitle]{\varTitle}
@@ -21,14 +21,21 @@
 \begin{document}
 \begin{Form}
   \chapter*{\varTitle}
-  Bei geschlechterspezifischen Personenbezeichnungen sind immer alle Geschlechter gemeint.\\
-  \\
-  \sbox\TBox{Arbeitstitel: }\TextField[charsize=10pt, width=\dimexpr\linewidth-\wd\TBox]{Arbeitstitel:}
-  \sbox\TBox{Kandidat: }\TextField[charsize=10pt, width=\dimexpr\linewidth-\wd\TBox]{Kandidat:}
-  \sbox\TBox{Vr.Fachkraft: }\TextField[charsize=10pt, width=\dimexpr\linewidth-\wd\TBox]{Vr.Fachkraft:}
-  \sbox\TBox{Hauptexperte: }\TextField[charsize=10pt, width=\dimexpr\linewidth-\wd\TBox]{Hauptexperte:}
-  \sbox\TBox{Nebenexperte: }\TextField[charsize=10pt, width=\dimexpr\linewidth-\wd\TBox]{Nebenexperte:}
+  
+  % Bestimme die Breite des längsten Labels für einheitliche Feldbreiten
+  \sbox\TBox{IPA-Arbeitstitel:}
+  \newlength{\fieldlabelwidth}
+  \setlength{\fieldlabelwidth}{\dimexpr\wd\TBox+5pt}
+  
+  \makebox[\fieldlabelwidth][l]{IPA-Arbeitstitel:}\TextField[charsize=10pt, name=arbeitstitel, width=\dimexpr\linewidth-\fieldlabelwidth-5pt]{}\\
+  \makebox[\fieldlabelwidth][l]{Kandidat*in:}\TextField[charsize=10pt, name=kandidat, width=\dimexpr\linewidth-\fieldlabelwidth-5pt]{}\\
+  \makebox[\fieldlabelwidth][l]{VF:}\TextField[charsize=10pt, name=vf, width=\dimexpr\linewidth-\fieldlabelwidth-5pt]{}\\
+  \makebox[\fieldlabelwidth][l]{HEX:}\TextField[charsize=10pt, name=hex, width=\dimexpr\linewidth-\fieldlabelwidth-5pt]{}\\
+  \makebox[\fieldlabelwidth][l]{NEX:}\TextField[charsize=10pt, name=nex, width=\dimexpr\linewidth-\fieldlabelwidth-5pt]{}\\
+
+
   \input{sections/1_preparation}
+   \newpage
   \input{sections/2_before-start}
   \newpage
   \input{sections/3_first-visit}
