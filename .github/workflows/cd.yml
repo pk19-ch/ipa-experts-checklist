@@ -51,7 +51,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: Document
-          path: build/ipa-expert-questions/ipa-expert-questions.pdf
+          path: build/ipa-experts-checklist/ipa-experts-checklist.pdf
           if-no-files-found: error
           retention-days: 14
 
